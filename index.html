@@ -63,13 +63,13 @@ const wa=t=>'https://wa.me/'+CFG.wa+'?text='+encodeURIComponent(t);
 const fdate=s=>{const [y,m,d]=s.split('-');return +d+' de '+MESL[m-1].toLowerCase()+' de '+y};
 function apply(p){if(!p)return;D={eventos:p.eventos||[],avisos:p.avisos||[],horarios:p.horarios||[],beneficios:p.beneficios||[]};Object.assign(CFG,p.config||{});set('lv_pub',JSON.stringify(p))}
 async function lookup(code){code=code.trim().toUpperCase();
- if(LIVE){const r=await fetch(CFG.api+'?c='+encodeURIComponent(code));const j=await r.json();if(j.publico)apply(j.publico);return j.ok?j.socio:null}
+ if(LIVE){const r=await fetch(CFG.api+'?c='+encodeURIComponent(code));const j=await r.json();if(j.publico)apply(j.publico);if(j.error==='server')throw new Error('Script: '+(j.detail||'error'));return j.ok?j.socio:null}
  return DEMO.socios.find(s=>s.code===code)||null}
 async function loadPub(){if(!LIVE)return;try{const r=await fetch(CFG.api);const j=await r.json();if(j.publico){apply(j.publico);render()}}catch(e){}}
 async function doLogin(){const v=document.getElementById('code').value;if(!v.trim())return;
  document.getElementById('err').textContent='Buscando…';
  try{const m=await lookup(v);if(m){me=m;set('lv_code',v.trim().toUpperCase());set('lv_me',JSON.stringify(m));render()}else document.getElementById('err').textContent='No encontramos ese código. Revísalo o escríbenos por WhatsApp.'}
- catch(e){document.getElementById('err').textContent='No hay conexión. Intenta de nuevo.'}}
+ catch(e){document.getElementById('err').textContent='No se pudo entrar: '+((e&&e.message)||'sin conexión')}}
 function logout(){me=null;set('lv_code',null);set('lv_me',null);render()}
 function evCard(e){const [y,m,d]=e.f.split('-'),h=e.f===add(0)?'Hoy':e.f===add(1)?'Mañana':'';
  return `<div class="card ev ${e.c==='Club'?'club':''}"><div class="dt"><b>${+d}</b><span>${MES[m-1]}</span></div><div><b style="font-size:14px">${esc(e.t)}</b><div class="mut">${h?'<b>'+h+'</b> · ':''}${e.h} · ${esc(e.l)}<span class="tag">${esc(e.c)}</span></div></div></div>`}
@@ -115,5 +115,7 @@ if(LIVE)document.querySelector('.demo').remove();
 const c=get('lv_code');if(c){try{me=JSON.parse(get('lv_me')||'null')}catch(e){}
  render();try{const f=await lookup(c);if(f){me=f;set('lv_me',JSON.stringify(f))}else{me=null;set('lv_code',null);set('lv_me',null)}}catch(e){}}
 render();loadPub()})();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadPub()});
 if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script></body></html>
+
