@@ -28,8 +28,8 @@ figcaption{position:absolute;left:12px;bottom:12px;background:#1b3767e6;color:#f
 .club{height:auto;max-width:260px;background:#fff;border-radius:14px;padding:12px;margin-top:28px}
 footer{background:var(--navy);color:#fff;text-align:center;padding:32px 20px}footer img{width:200px;margin:0 auto 16px}footer a{margin:0 10px}
 </style></head><body>
-<header><a href="#inicio"><img src="img/logo.png" alt="IEANJESÚS La Ventura, inicio"></a></header><nav id="nav" aria-label="Principal"></nav><div id="app"></div>
-<footer><img src="img/decom.png" alt="Comunicaciones La Ventura"><p style="margin:auto"><a id="ig">Instagram</a><a id="tt">TikTok</a><a id="fb">Facebook</a><a id="yt">YouTube</a></p></footer>
+<header><a href="#inicio"><img src="logo.png" alt="IEANJESÚS La Ventura, inicio"></a></header><nav id="nav" aria-label="Principal"></nav><div id="app"></div>
+<footer><img src="decom.png" alt="Comunicaciones La Ventura"><p style="margin:auto"><a id="ig">Instagram</a><a id="tt">TikTok</a><a id="fb">Facebook</a><a id="yt">YouTube</a></p></footer>
 <script>
 const CFG={api:'https://script.google.com/macros/s/AKfycbw1KW8JHyVspYSgqq7sFTTJfVJHY8xhaJD6dBLCr33fgFBhQEGzyEik5I3IOslwrlD1zQ/exec',wa:'593979745334',yt:'https://www.youtube.com/@IEANJES%C3%9ASLAVENTURA',fb:'https://www.facebook.com/IEANJLAVENTURA',ig:'https://www.instagram.com/ieanjesuslaventura/',tt:'https://www.tiktok.com/@ieanjesuslaventura',map:'https://maps.app.goo.gl/pzfcWPsN2M6KwU5E9'};
 /* HORARIOS FIJOS: [día (0=domingo), hora 24h, nombre] */
@@ -50,7 +50,7 @@ function proximo(){const n=now();for(let i=0;i<8;i++){const d=new Date(n);d.setD
 const ev=()=>D.eventos.filter(e=>e.f>=ymd(now())).sort((a,b)=>(a.f+a.h).localeCompare(b.f+b.h));
 const lista=a=>a.map(e=>{const [,m,d]=e.f.split('-');return `<div class="row"><div class="dt"><b>${+d}</b><span>${MES[m-1]}</span></div><div><b>${esc(e.t)}</b><div class="mut">${esc(e.h)}${e.l?', '+esc(e.l):''}</div></div></div>`}).join('')||`<p class="mut">${estado||'Por ahora no hay eventos especiales. Te esperamos en los cultos de cada semana.'}</p>`;
 const horario=()=>H.map(([w,h,t])=>`<div class="row"><div class="dt"><b>${DIAS[w].slice(0,3)}</b><span>${h12(h)}</span></div><b>${t}</b></div>`).join('');
-const foto=(n,a)=>`<img class="ph" src="img/${n}.jpg" alt="${a}" loading="lazy">`;
+const foto=(n,a)=>`<img class="ph" src="${n}.jpg" alt="${a}" loading="lazy">`;
 const V={
 inicio:()=>`<main>${D.avisos.length?h2('Avisos')+D.avisos.map(a=>`<div class="row"><div><b>${esc(a.t)}</b><p class="mut">${esc(a.x)}</p></div></div>`).join(''):''}
 ${h2('Próximos eventos')}${lista(ev().slice(0,3))}<a class="btn alt" href="#calendario">Ver calendario</a>
@@ -62,14 +62,14 @@ ${h2('Nuestra iglesia en Ecuador')}<p>La Iglesia Evangélica Apostólica del Nom
 ${h2('En marzo cumplimos 27 años').replace('En marzo cumplimos 27 años',now()<new Date(2027,2,1)?'En marzo cumplimos 27 años':'Más de 27 años en La Ventura')}<div class="two">${foto('aniversario','Mural de aniversario de La Ventura')}<p>Damos gracias a Dios por cada familia que ha sido parte de esta historia.</p></div>
 ${h2('Ministerios')}<ul class="min">${['Junta Local','Eventos','Jóvenes (Embajadores Apostólicos)','Damas (Dorcas)','DED y maestros','Ministerio Estudiantil','Obra Social','Comunicaciones','Alabanza','Servicio y Atención','Misiones'].map(m=>`<li>${m}</li>`).join('')}</ul></main>`,
 visitanos:()=>`<main><h1>Visítanos</h1><div class="two"><div><p>Eres bienvenido en cualquiera de nuestros cultos. Sede La Ventura, Babahoyo.</p>${link(CFG.map,'Cómo llegar','','pin')}${link(wa('Hola, quiero visitar la iglesia'),'Escribirnos','alt','chat')}</div>${foto('sede','Hermanos frente al templo, sede La Ventura')}</div>${h2('Horarios')}${horario()}<p class="mut">En ocasiones hay cultos especiales: revisa el calendario.</p></main>`,
-club:()=>{const b=D.beneficios.filter(x=>!/digital/i.test(x.titulo));return `<main><img class="club" src="img/club.png" alt="Club La Ventura TV"><h1>Club La Ventura TV</h1><div class="two"><p>Es el grupo de personas que apoya con su aporte las comunicaciones de nuestra iglesia. Funciona de diciembre de 2026 a diciembre de 2027.</p>${foto('jovenes','Jóvenes de la iglesia')}</div>
+club:()=>{const b=D.beneficios.filter(x=>!/digital/i.test(x.titulo));return `<main><img class="club" src="club.png" alt="Club La Ventura TV"><h1>Club La Ventura TV</h1><div class="two"><p>Es el grupo de personas que apoya con su aporte las comunicaciones de nuestra iglesia. Funciona de diciembre de 2026 a diciembre de 2027.</p>${foto('jovenes','Jóvenes de la iglesia')}</div>
 ${h2('Beneficios')}${(b.length?b:[{titulo:'40% de descuento en servicios',desc:'Fotografía, video y publicidad para socios.'},{titulo:'Carnet físico del Club'}]).map(x=>`<div class="row"><div><b>${esc(x.titulo)}</b><p class="mut">${esc(x.desc)}</p></div></div>`).join('')}
 ${h2('Cómo unirte')}<p>Aportas desde $1 al mes o $10 al año. Escríbenos y el comité te inscribe.</p>${link(wa('Hola, quiero ser socio del Club La Ventura TV'),'Quiero ser socio','','chat')}</main>`}};
 const NAV=[['inicio','Inicio','home'],['calendario','Calendario','cal'],['nosotros','Nosotros','church'],['visitanos','Visítanos','pin'],['club','Club TV','tv']];
 document.getElementById('nav').innerHTML=NAV.map(([k,t,i])=>`<a href="#${k}">${I(i)}${t}</a>`).join('');
 for(const k of ['ig','tt','fb','yt'])document.getElementById(k).href=CFG[k];
 function render(top){const v=V[location.hash.slice(1)]?location.hash.slice(1):'inicio';
- const hero=v=='inicio'?`<div class="hero"><img src="img/arraigados.png" alt="Arraigados, Colosenses 2:7. Lema 2027"><p class="next">${proximo()}</p>${link(CFG.map,'Cómo llegar','','pin')}<a class="btn alt" href="#visitanos">Ver horarios</a></div>`:'';
+ const hero=v=='inicio'?`<div class="hero"><img src="arraigados.png" alt="Arraigados, Colosenses 2:7. Lema 2027"><p class="next">${proximo()}</p>${link(CFG.map,'Cómo llegar','','pin')}<a class="btn alt" href="#visitanos">Ver horarios</a></div>`:'';
  document.getElementById('app').innerHTML=hero+V[v]();
  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.hash=='#'+v));if(top)scrollTo(0,0)}
 addEventListener('hashchange',()=>render(true));
